@@ -82,14 +82,7 @@ frappe.ui.form.on("Web Form", {
 	},
 
 	add_get_fields_button(frm) {
-		frm.add_custom_button(__("Get Fields"), () => {
-			// flush first, or fields only on the canvas show unticked and get added twice
-			flush_form_builder(frm);
-
-			get_fields_for_doctype(frm.doc.doc_type).then(
-				(fields) => new GetFieldsDialog(frm, fields)
-			);
-		});
+		frm.add_custom_button(__("Get Fields"), () => open_get_fields_dialog(frm));
 	},
 
 	set_fields(frm) {
@@ -752,6 +745,13 @@ function validate_page_limit(page_count) {
 			message: __("There can be only 10 pages in a Web Form"),
 		});
 	}
+}
+
+function open_get_fields_dialog(frm) {
+	// flush first, or fields only on the canvas show unticked and get added twice
+	flush_form_builder(frm);
+
+	get_fields_for_doctype(frm.doc.doc_type).then((fields) => new GetFieldsDialog(frm, fields));
 }
 
 function get_fields_for_doctype(doctype) {
