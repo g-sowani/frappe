@@ -16,6 +16,7 @@ class FormBuilder {
 		get_source_field_values,
 		is_source_field,
 		validate_page_limit,
+		open_get_fields,
 		force_read_only,
 	}) {
 		this.$wrapper = $(wrapper);
@@ -33,6 +34,8 @@ class FormBuilder {
 		this.is_source_field = is_source_field;
 		// web forms: (page_count) => throws when the form has too many pages
 		this.validate_page_limit = validate_page_limit;
+		// web forms: (frm) => opens the Get Fields dialog
+		this.open_get_fields = open_get_fields;
 		// host's standing read-only answer, unlike `read_only` below, which tracks the preview toggle
 		this.force_read_only = force_read_only || false;
 		this.read_only = false;
@@ -108,6 +111,7 @@ class FormBuilder {
 		this.store.get_source_field_values = this.get_source_field_values;
 		this.store.is_source_field = this.is_source_field;
 		this.store.validate_page_limit = this.validate_page_limit;
+		this.store.open_get_fields = this.open_get_fields;
 		this.store.force_read_only = this.force_read_only;
 		this.store.read_only = this.force_read_only || this.store.read_only;
 		this.store.page = this.page;

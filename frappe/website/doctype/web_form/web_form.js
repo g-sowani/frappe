@@ -911,6 +911,7 @@ function render_form_builder(frm) {
 				get_source_field_values: get_web_form_field_values,
 				is_source_field: is_web_form_field,
 				validate_page_limit,
+				open_get_fields: open_get_fields_dialog,
 				force_read_only: is_builder_read_only(frm),
 			});
 			frappe.web_form_builder.docname = frm.doc.name;

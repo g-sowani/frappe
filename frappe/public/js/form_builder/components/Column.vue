@@ -40,9 +40,23 @@
 		</draggable>
 		<div class="empty-column" :hidden="!store.can_edit_layout">
 			<AddFieldButton :column="column" />
+			<button
+				v-if="store.open_get_fields"
+				class="btn btn-xs btn-icon"
+				@click.stop="store.open_get_fields(store.frm)"
+			>
+				{{ __("Get fields") }}
+			</button>
 		</div>
 		<div v-if="column.fields.length && store.can_edit_layout" class="add-new-field-btn">
 			<AddFieldButton :field="column.fields[column.fields.length - 1]" :column="column" />
+			<button
+				v-if="store.open_get_fields"
+				class="btn btn-xs btn-icon"
+				@click.stop="store.open_get_fields(store.frm)"
+			>
+				{{ __("Get fields") }}
+			</button>
 		</div>
 	</div>
 </template>
