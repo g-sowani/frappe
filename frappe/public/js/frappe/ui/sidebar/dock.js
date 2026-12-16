@@ -204,6 +204,16 @@ frappe.ui.Dock = class Dock {
 			$utilities.append($flow);
 		}
 
+		const $whats_new = this.make_utility({
+			label: __("What's New"),
+			icon: "megaphone",
+			css_class: "",
+			badge: `<span class="whats-new-count dock-item-dot hidden"></span>`,
+		});
+		$whats_new.on("click", () => frappe.ui.whats_new.open());
+		$utilities.append($whats_new);
+		frappe.ui.whats_new.render_badges();
+
 		// BackgroundTasks shows and hides every `.sidebar-background-tasks`, but the rail may be
 		// built after its first fetch, so this one is seeded from that list.
 		const $tasks = this.make_utility({

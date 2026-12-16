@@ -644,6 +644,15 @@ frappe.ui.Sidebar = class Sidebar {
 			condition: () => frappe.flow.can_offer(),
 		});
 		this.standard_items.push({
+			label: __("What's New"),
+			icon: "megaphone",
+			standard: true,
+			type: "Button",
+			class: "sidebar-whats-new",
+			suffix: "<span class='whats-new-count es-badge hidden' data-variant='ghost'></span>",
+			onClick: () => frappe.ui.whats_new.open(),
+		});
+		this.standard_items.push({
 			label: __("Background Tasks"),
 			icon: "server",
 			standard: true,
@@ -656,6 +665,7 @@ frappe.ui.Sidebar = class Sidebar {
 			if (w.condition && !w.condition()) return;
 			this.add_item(this.$standard_items_band, w);
 		});
+		frappe.ui.whats_new.render_badges();
 		this.setup_notifications();
 		this.setup_background_tasks();
 		this.standard_items_setup = true;

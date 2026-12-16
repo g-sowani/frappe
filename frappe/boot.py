@@ -22,6 +22,7 @@ from frappe.desk.doctype.form_tour.form_tour import get_onboarding_ui_tours
 from frappe.desk.doctype.route_history.route_history import frequently_visited_links
 from frappe.desk.form.load import get_meta_bundle
 from frappe.desk.page.setup_wizard.setup_wizard import get_setup_wizard_url
+from frappe.desk.whats_new import count_unseen
 from frappe.email.inbox import get_email_accounts
 from frappe.integrations.frappe_providers.cloud_settings import (
 	get_boot_context as get_cloud_settings_boot_context,
@@ -62,6 +63,7 @@ def get_bootinfo():
 
 	if frappe.session["user"] != "Guest":
 		bootinfo.user_info = get_user_info()
+		bootinfo.whats_new_unseen = count_unseen()
 
 	desk_views = DeskViews()
 	desk_views.build_entities()

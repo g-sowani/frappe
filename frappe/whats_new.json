@@ -1,0 +1,79 @@
+[
+	{
+		"id": "flow-in-framework",
+		"version": "16.60",
+		"title": "Flow is now part of Framework",
+		"description": "Flow, the AI assistant, ships with every site. Open it beside any page with Ctrl+I and ask about the record in front of you.",
+		"image": "https://frappe.io/files/flow-side-panel.webp",
+		"link": "https://frappe.io/product-updates"
+	},
+	{
+		"id": "report-fuzzy-filter",
+		"version": "16.60",
+		"title": "Filter reports, even with typos",
+		"description": "The filter row in Report View finds close matches, so a misspelt name still finds the right rows. Press Ctrl+F in a report to show it.",
+		"icon": "funnel",
+		"link": "https://frappe.io/product-updates"
+	},
+	{
+		"id": "attach-pdf",
+		"version": "16.60",
+		"title": "Save the printed PDF on the record",
+		"description": "Attach a record's PDF to it as a private file, straight from the form. It shows up in the record's attachments.",
+		"icon": "paperclip",
+		"link": "https://frappe.io/product-updates",
+		"route": [
+			"List",
+			"User"
+		],
+		"steps": [
+			{
+				"selector": ".list-row-container .list-subject a",
+				"text": "Open any record."
+			},
+			{
+				"selector": ".form-print button:has(use[href='#icon-paperclip'])",
+				"text": "Press the paperclip. The PDF is now attached to the record."
+			}
+		]
+	},
+	{
+		"id": "print-format-roles",
+		"version": "16.60",
+		"title": "Choose who can use a print format",
+		"description": "Limit a print format to some roles. Others do not see it in the print view.",
+		"image": "https://frappe.io/files/pu-nov26-roles-editor.png",
+		"link": "https://frappe.io/product-updates",
+		"route": [
+			"Form",
+			"Print Format",
+			"new"
+		],
+		"steps": [
+			{
+				"selector": ".form-section[data-fieldname='access_section'] .section-head",
+				"text": "Open the Access section."
+			},
+			{
+				"selector": ".frappe-control[data-fieldname='roles'] input",
+				"text": "Pick the roles that may use this format."
+			}
+		]
+	},
+	{
+		"id": "gmail-oauth",
+		"version": "16.60",
+		"title": "Connect Gmail by signing in with Google",
+		"description": "Google Workspace mailboxes connect with Sign in with Google. There is no app password to make.",
+		"image": "https://frappe.io/files/Google%20OAuth.png",
+		"link": "https://frappe.io/product-updates"
+	},
+	{
+		"id": "web-form-request",
+		"version": "16.60",
+		"title": "Ask for missing details with a link",
+		"description": "Send someone a web form for the fields you still need. Their answers land in the same record.",
+		"icon": "link",
+		"link": "https://frappe.io/product-updates"
+	}
+]
